@@ -230,6 +230,31 @@
   .ne-text small { display:block; opacity:.75; }
   .ne-pill { flex:none; align-self:flex-start; background:#e8731a; color:#fff; border-radius:20px; padding:2px 8px; font-size:.65rem; font-weight:700; }
   .ne-more { flex:1 0 100%; border:2px solid var(--title-color); border-radius:20px; background:transparent; color:var(--title-color); font:700 .75rem 'Montserrat',sans-serif; padding:8px 10px; cursor:pointer; }
+    /* ===== I MIEI IMPEGNI ===== */
+  .imp-card { display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:var(--btn-bg); border-left:6px solid #0b7f9f; border-radius:16px; padding:10px 12px; margin:0 0 10px; text-align:left; box-shadow:0 4px 12px rgba(0,0,0,.1); box-sizing:border-box; }
+  .imp-card .ne-date { background:#d8f0f5; color:#0b6a85; }
+  .dark-mode .imp-card .ne-date { background:rgba(31,181,201,.2); color:#8fe3f0; }
+  .imp-card .ne-pill { background:#0b7f9f; }
+  .imp-btns { flex:1 0 100%; display:flex; gap:8px; }
+  .imp-btn { flex:1; border:2px solid #0b7f9f; border-radius:20px; background:transparent; color:#0b7f9f; font:700 .78rem 'Montserrat',sans-serif; padding:8px 6px; cursor:pointer; }
+  .dark-mode .imp-btn { color:#8fe3f0; border-color:#8fe3f0; }
+
+  #impegni-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:1000; flex-direction:column; align-items:center; justify-content:center; }
+  .imp-box { width:95%; max-width:550px; display:flex; flex-direction:column; align-items:center; }
+  .imp-box h2 { color:#fff; margin:0 0 12px; font-size:1.3rem; text-transform:uppercase; }
+  #imp-list { max-height:55vh; overflow-y:auto; width:100%; padding:10px; box-sizing:border-box; }
+  .imp-item.scaduto { opacity:.55; }
+  .imp-azioni { display:flex; gap:8px; margin-top:10px; }
+  .imp-azioni button { flex:1; padding:8px; border-radius:10px; border:2px solid #0056b3; background:#fff; color:#0056b3; font:700 .8rem 'Montserrat',sans-serif; cursor:pointer; }
+  .imp-azioni .imp-del { border-color:#c62828; color:#c62828; }
+  #imp-form { width:100%; background:#fff; border-radius:14px; padding:18px; box-sizing:border-box; color:#333; text-align:left; }
+  #imp-form label { display:block; font-weight:700; margin-bottom:8px; color:#0056b3; }
+  #imp-form input, #imp-form textarea { width:100%; box-sizing:border-box; padding:10px; font-size:1rem; font-family:'Montserrat',sans-serif; border:2px solid #0056b3; border-radius:10px; margin-bottom:12px; background:#fff; color:#333; }
+  #imp-data-label { font-weight:700; margin-bottom:10px; }
+  .imp-primary { width:100%; padding:12px; border:none; border-radius:12px; background:#0056b3; color:#fff; font:700 .95rem 'Montserrat',sans-serif; cursor:pointer; margin-bottom:8px; }
+  .imp-secondary { width:100%; padding:10px; border:2px solid #0056b3; border-radius:12px; background:transparent; color:#0056b3; font:700 .85rem 'Montserrat',sans-serif; cursor:pointer; margin-bottom:8px; }
+  .imp-annulla { display:block; margin:6px auto 0; background:none; border:none; color:#666; font:700 .85rem 'Montserrat',sans-serif; cursor:pointer; text-decoration:underline; }
+  .imp-add { margin-top:10px; padding:12px 24px; border:2px solid #fff; border-radius:30px; background:transparent; color:#fff; font:700 .9rem 'Montserrat',sans-serif; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -276,6 +301,29 @@
             <button class="close-popup" onclick="closeEvents()">CHIUDI</button>
         </div>
     </div>
+	    <div id="impegni-overlay">
+        <div class="imp-box">
+            <h2>I miei impegni</h2>
+            <div id="imp-list"></div>
+            <div id="imp-form" style="display:none">
+                <div id="imp-step1">
+                    <label for="imp-data">Per quale giorno?</label>
+                    <input type="date" id="imp-data">
+                    <button class="imp-primary" onclick="impAvanti()">Avanti</button>
+                </div>
+                <div id="imp-step2" style="display:none">
+                    <div id="imp-data-label"></div>
+                    <label for="imp-testo">Che incarico hai?</label>
+                    <textarea id="imp-testo" rows="4" maxlength="300"></textarea>
+                    <button class="imp-primary" onclick="impSalva()">Salva</button>
+                    <button class="imp-secondary" onclick="impIndietro()">Cambia data</button>
+                </div>
+                <button class="imp-annulla" onclick="impAnnulla()">Annulla</button>
+            </div>
+            <button class="imp-add" id="imp-add-btn" onclick="impNuovo()">+ Aggiungi impegno</button>
+            <button class="close-popup" id="imp-close" onclick="impChiudi()">CHIUDI</button>
+        </div>
+    </div>
 
     <div id="guide-overlay">
         <div id="guide-content">
@@ -285,6 +333,7 @@
                 <div class="guide-card"><b>Cartelle Colorate</b> Accesso ai documenti Drive (programmi, organigrammi, lettere, ecc).</div>
                 <div class="guide-card"><b>Luna / Sole</b> Attiva la Modalità Notte per riposare gli occhi o la Modalità Giorno per massima chiarezza.</div>
                                 <div class="guide-card"><b>Prossimo evento</b> Mostra il prossimo evento in programma. Con "Vedi altri eventi programmati" apri il calendario completo.</div>
+								                <div class="guide-card"><b>I miei impegni</b> Scrivi i tuoi incarichi scegliendo prima la data: quello più vicino compare in home. Gli appunti restano solo su questo telefono.</div>
                 <div class="guide-card"><b>Pulsante ZOOM</b> Apre direttamente ZOOM per seguire le adunanze.</div>
                 <div class="guide-card"><b>Pulsante INVITA</b> Condivide rapidamente il link Zoom delle adunanze.</div>
                 <div class="guide-card"><b>Pulsante RAPPORTINO</b> Modulo online per l'invio del rapporto di servizio.</div>
@@ -312,6 +361,19 @@
         <span class="ne-pill" id="ne-pill" style="display:none"></span>
         <button class="ne-more" onclick="openEvents()">Vedi altri eventi programmati ›</button>
       </div>
+	  <div class="imp-card" id="imp-card">
+        <div class="ne-date"><strong id="imp-day">✍️</strong><span id="imp-month"></span></div>
+        <div class="ne-text">
+          <b>I miei impegni</b>
+          <span class="ne-title" id="imp-title">Nessun impegno in programma</span>
+          <small id="imp-sub"></small>
+        </div>
+        <span class="ne-pill" id="imp-pill" style="display:none"></span>
+        <div class="imp-btns">
+          <button class="imp-btn" onclick="impNuovo()">+ Aggiungi</button>
+          <button class="imp-btn" id="imp-all" onclick="impApri()" style="display:none">Vedi tutti</button>
+        </div>
+      </div> 
       <div class="action-grid">
         <div class="action-column">
           <a href="https://jworg.zoom.us/j/85332491412?pwd=V0tjV2JpN2l3UTB3MHl3cHZmTkFVUT09" class="special-btn zoom-btn" target="_blank"><i>📹</i>Zoom<small>Entra in riunione</small></a>
@@ -322,7 +384,7 @@
           <a href="https://www.jw.org" class="special-btn jw-btn" target="_blank"><i>🌐</i>JW.ORG<small>Sito ufficiale</small></a>
         </div>
       </div>
-	        
+	             
       <button onclick="showInstallScreen()" class="secondary-btn">Come installare App</button>
     </div>
 
@@ -584,6 +646,195 @@
           .catch(function() { el('ne-title').textContent = 'Apri il calendario degli eventi'; });
       }
       loadNextEvent();
+	        /* ===== I MIEI IMPEGNI ===== */
+      var IMP_KEY = 'castelsardo_impegni';
+      var IMP_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+      var impInModifica = null;
+      var impChiudiDopo = false;
+
+      function impEl(id) { return document.getElementById(id); }
+      function impOggi() { var d = new Date(); d.setHours(0,0,0,0); return d; }
+      function impData(s) {
+        var p = String(s || '').split('-');
+        if (p.length !== 3) return null;
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        return isNaN(d) ? null : d;
+      }
+      function impFormatta(d) {
+        var opz = { weekday: 'long', day: 'numeric', month: 'long' };
+        if (d.getFullYear() !== new Date().getFullYear()) opz.year = 'numeric';
+        return d.toLocaleDateString('it-IT', opz);
+      }
+      function impLeggi() {
+        try {
+          var a = JSON.parse(localStorage.getItem(IMP_KEY) || '[]');
+          return Array.isArray(a) ? a : [];
+        } catch (e) { return []; }
+      }
+      function impScrivi(lista) {
+        try { localStorage.setItem(IMP_KEY, JSON.stringify(lista)); return true; }
+        catch (e) { alert('Impossibile salvare: la memoria del browser non è disponibile.'); return false; }
+      }
+	        function impPulisci() {
+        var limite = impOggi();
+        limite.setDate(limite.getDate() - 1);
+        var lista = impLeggi();
+        var tenuti = lista.filter(function(i) {
+          var d = impData(i.data);
+          return d && d >= limite;
+        });
+        if (tenuti.length !== lista.length) impScrivi(tenuti);
+      }
+      function impOrdinati() {
+	          impPulisci();
+        var oggi = impOggi();
+        var tutti = impLeggi()
+          .map(function(i) { return { i: i, d: impData(i.data) }; })
+          .filter(function(x) { return x.d; });
+        return {
+          oggi: oggi,
+          tutti: tutti,
+          futuri: tutti.filter(function(x) { return x.d >= oggi; }).sort(function(a, b) { return a.d - b.d; }),
+          passati: tutti.filter(function(x) { return x.d < oggi; }).sort(function(a, b) { return b.d - a.d; })
+        };
+      }
+      function impPill(d, oggi) {
+        var g = Math.round((d - oggi) / 86400000);
+        return g === 0 ? 'oggi' : g === 1 ? 'domani' : 'tra ' + g + ' giorni';
+      }
+
+      function impAggiornaHome() {
+        var o = impOrdinati();
+        var p = o.futuri[0];
+        if (p) {
+          impEl('imp-day').textContent = p.d.getDate();
+          impEl('imp-month').textContent = IMP_MESI[p.d.getMonth()];
+          impEl('imp-title').textContent = p.i.testo;
+          impEl('imp-sub').textContent = impFormatta(p.d);
+          impEl('imp-pill').textContent = impPill(p.d, o.oggi);
+          impEl('imp-pill').style.display = 'block';
+        } else {
+          impEl('imp-day').textContent = '✍️';
+          impEl('imp-month').textContent = '';
+          impEl('imp-title').textContent = 'Nessun impegno in programma';
+          impEl('imp-sub').textContent = '';
+          impEl('imp-pill').style.display = 'none';
+        }
+        impEl('imp-all').style.display = o.tutti.length ? 'block' : 'none';
+        impEl('imp-all').textContent = 'Vedi tutti (' + o.tutti.length + ')';
+      }
+
+      function impMostra(modo) {
+        var form = modo !== 'lista';
+        impEl('imp-list').style.display = form ? 'none' : 'block';
+        impEl('imp-add-btn').style.display = form ? 'none' : 'block';
+        impEl('imp-close').style.display = form ? 'none' : 'block';
+        impEl('imp-form').style.display = form ? 'block' : 'none';
+        impEl('imp-step1').style.display = modo === 'passo1' ? 'block' : 'none';
+        impEl('imp-step2').style.display = modo === 'passo2' ? 'block' : 'none';
+      }
+
+      function impRenderLista() {
+        var box = impEl('imp-list');
+        box.innerHTML = '';
+        var o = impOrdinati();
+        var lista = o.futuri.concat(o.passati);
+        if (!lista.length) {
+          var vuoto = document.createElement('p');
+          vuoto.style.color = 'white';
+          vuoto.textContent = 'Nessun impegno. Tocca "+ Aggiungi impegno".';
+          box.appendChild(vuoto);
+          return;
+        }
+        lista.forEach(function(x) {
+          var scaduto = x.d < o.oggi;
+          var div = document.createElement('div');
+          div.className = 'event-item imp-item' + (scaduto ? ' scaduto' : '');
+          var data = document.createElement('span');
+          data.className = 'event-date';
+          data.textContent = impFormatta(x.d) + (scaduto ? ' (scaduto)' : '');
+          var testo = document.createElement('span');
+          testo.className = 'event-name';
+          testo.style.whiteSpace = 'pre-line';
+          testo.textContent = x.i.testo;
+          var az = document.createElement('div');
+          az.className = 'imp-azioni';
+          var bMod = document.createElement('button');
+          bMod.textContent = 'Modifica';
+          bMod.onclick = function() { impModifica(x.i.id); };
+          var bDel = document.createElement('button');
+          bDel.className = 'imp-del';
+          bDel.textContent = 'Elimina';
+          bDel.onclick = function() { impElimina(x.i.id); };
+          az.appendChild(bMod); az.appendChild(bDel);
+          div.appendChild(data); div.appendChild(testo); div.appendChild(az);
+          box.appendChild(div);
+        });
+      }
+
+      function impApri() {
+        impChiudiDopo = false;
+        impEl('impegni-overlay').style.display = 'flex';
+        impRenderLista();
+        impMostra('lista');
+      }
+      function impChiudi() {
+        impEl('impegni-overlay').style.display = 'none';
+        impAggiornaHome();
+      }
+      function impNuovo() {
+        impInModifica = null;
+        impChiudiDopo = !impEl('impegni-overlay').style.display || impEl('impegni-overlay').style.display === 'none';
+        impEl('imp-data').value = '';
+        impEl('imp-testo').value = '';
+        impEl('impegni-overlay').style.display = 'flex';
+        impMostra('passo1');
+      }
+      function impModifica(id) {
+        var x = impLeggi().filter(function(i) { return i.id === id; })[0];
+        if (!x) return;
+        impInModifica = id;
+        impChiudiDopo = false;
+        impEl('imp-data').value = x.data;
+        impEl('imp-testo').value = x.testo;
+        impMostra('passo1');
+      }
+      function impAvanti() {
+        var v = impEl('imp-data').value;
+        if (!v) { alert('Scegli prima una data.'); return; }
+        impEl('imp-data-label').textContent = '📅 ' + impFormatta(impData(v));
+        impMostra('passo2');
+        impEl('imp-testo').focus();
+      }
+      function impIndietro() { impMostra('passo1'); }
+      function impSalva() {
+        var data = impEl('imp-data').value;
+        var testo = impEl('imp-testo').value.trim();
+        if (!data) { impMostra('passo1'); alert('Scegli prima una data.'); return; }
+        if (!testo) { alert('Scrivi l\'impegno prima di salvare.'); return; }
+        var lista = impLeggi();
+        if (impInModifica !== null) {
+          lista.forEach(function(i) { if (i.id === impInModifica) { i.data = data; i.testo = testo; } });
+        } else {
+          lista.push({ id: Date.now(), data: data, testo: testo });
+        }
+        if (!impScrivi(lista)) return;
+        impInModifica = null;
+        if (impChiudiDopo) { impChiudi(); }
+        else { impRenderLista(); impMostra('lista'); impAggiornaHome(); }
+      }
+      function impAnnulla() {
+        impInModifica = null;
+        if (impChiudiDopo) impChiudi(); else impMostra('lista');
+      }
+      function impElimina(id) {
+        if (!confirm('Eliminare questo impegno?')) return;
+        impScrivi(impLeggi().filter(function(i) { return i.id !== id; }));
+        impRenderLista();
+        impAggiornaHome();
+      }
+
+      impAggiornaHome();
     </script>
     <script>
   if ('serviceWorker' in navigator) {
