@@ -255,6 +255,16 @@
   .imp-secondary { width:100%; padding:10px; border:2px solid #0056b3; border-radius:12px; background:transparent; color:#0056b3; font:700 .85rem 'Montserrat',sans-serif; cursor:pointer; margin-bottom:8px; }
   .imp-annulla { display:block; margin:6px auto 0; background:none; border:none; color:#666; font:700 .85rem 'Montserrat',sans-serif; cursor:pointer; text-decoration:underline; }
   .imp-add { margin-top:10px; padding:12px 24px; border:2px solid #fff; border-radius:30px; background:transparent; color:#fff; font:700 .9rem 'Montserrat',sans-serif; cursor:pointer; }
+	  @media (orientation: landscape) and (min-width: 560px) {
+    .footer-container { max-width: 780px; }
+    .footer-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 10px; }
+    .footer-left { flex: 1 1 52%; min-width: 0; }
+    .footer-left .imp-card { margin-bottom: 0; }
+    .footer-row .action-grid { flex: 1 1 44%; margin-bottom: 0; }
+    .secondary-btn { max-width: 320px; }
+    #content-area { max-width: 780px; column-count: 2; column-gap: 14px; }
+    #content-area .folder-btn { break-inside: avoid; }
+	  }
 </style>
 </head>
 <body>
@@ -281,7 +291,7 @@
     <div id="content-area"></div>
 
     <div id="install-view">
-        <button class="back-arrow" onclick="showHome()">&#8592;</button>
+        <button class="back-arrow" on2click="showHome()">&#8592;</button>
         <h2 style="color:var(--title-color); font-size: 1.2rem; margin-bottom: 25px;">HAI IPHONE O ANDROID?</h2>
         <button class="device-btn" style="border-color: #007aff;" onclick="openTutorial('iphone')">📱 iPHONE</button>
         <button class="device-btn" style="border-color: #3DDC84;" onclick="openTutorial('android')">🤖 ANDROID</button>
@@ -351,6 +361,7 @@
     </div>
 
     <div class="footer-container" id="footer-actions">
+		      <div class="footer-row"><div class="footer-left">
       <div class="next-event" id="next-event">
         <div class="ne-date"><strong id="ne-day">📌</strong><span id="ne-month"></span></div>
         <div class="ne-text">
@@ -374,6 +385,7 @@
           <button class="imp-btn" id="imp-all" onclick="impApri()" style="display:none">Vedi tutti</button>
         </div>
       </div> 
+	</div>
       <div class="action-grid">
         <div class="action-column">
           <a href="https://jworg.zoom.us/j/85332491412?pwd=V0tjV2JpN2l3UTB3MHl3cHZmTkFVUT09" class="special-btn zoom-btn" target="_blank"><i>📹</i>Zoom<small>Entra in riunione</small></a>
@@ -384,6 +396,7 @@
           <a href="https://www.jw.org" class="special-btn jw-btn" target="_blank"><i>🌐</i>JW.ORG<small>Sito ufficiale</small></a>
         </div>
       </div>
+	</div>
 	             
       <button onclick="showInstallScreen()" class="secondary-btn">Come installare App</button>
     </div>
