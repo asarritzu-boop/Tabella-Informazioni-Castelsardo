@@ -265,6 +265,14 @@
     #content-area { max-width: 780px; column-count: 2; column-gap: 14px; }
     #content-area .folder-btn { break-inside: avoid; }
 	  }
+	  /* ===== FRECCIA SCORRI ===== */
+  #scroll-hint { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); width:48px; height:48px; border-radius:50%; background:#e8731a; color:#fff; border:3px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:500; opacity:0; pointer-events:none; transition:opacity .3s ease; }
+  #scroll-hint.visibile { opacity:1; pointer-events:auto; animation:scroll-hint-bounce 1.4s ease-in-out infinite; }
+  @keyframes scroll-hint-bounce {
+    0%, 100% { transform:translateX(-50%) translateY(0); opacity:1; }
+    50% { transform:translateX(-50%) translateY(8px); opacity:.45; }
+  }
+  @media (prefers-reduced-motion: reduce) { #scroll-hint.visibile { animation:none; } }
 </style>
 </head>
 <body>
@@ -400,7 +408,9 @@
 	             
       <button onclick="showInstallScreen()" class="secondary-btn">Come installare App</button>
     </div>
-
+    <button id="scroll-hint" type="button" aria-label="Scorri verso il basso">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+	</button>
     <script>
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx2Z5-RBnKyxrVzwHDGq5m2VBQKqH6Qhwb1QZRDTOS_F04wkmLQ2QbialUGM5GCY-Cc/exec";
       var allData = {};
@@ -848,6 +858,23 @@
       }
 
       impAggiornaHome();
+		      /* ===== FRECCIA "SCORRI" ===== */
+      (function() {
+        var freccia = document.getElementById('scroll-hint');
+        function aggiorna() {
+          var manca = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+          freccia.classList.toggle('visibile', manca > 40);
+        }
+        freccia.addEventListener('click', function() {
+          window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
+        });
+        window.addEventListener('scroll', aggiorna, { passive: true });
+        window.addEventListener('resize', aggiorna);
+        window.addEventListener('load', aggiorna);
+        window.addEventListener('orientationchange', function() { setTimeout(aggiorna, 300); });
+        if (window.ResizeObserver) new ResizeObserver(aggiorna).observe(document.body);
+        aggiorna();
+      })();
     </script>
     <script>
   if ('serviceWorker' in navigator) {
