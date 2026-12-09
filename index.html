@@ -204,13 +204,11 @@
     border-radius: 50%; width: 50px; height: 50px;
   }
     /* ===== RESTYLING HOME ===== */
-  .folder-btn { display:flex; align-items:center; gap:10px; text-align:left; padding:10px 14px; border-width:3px 3px 3px 9px; border-radius:18px; box-shadow:0 4px 12px rgba(0,0,0,0.12); }
-  .folder-btn.is-emergency { background:#ffeceb; }
-  .dark-mode .folder-btn.is-emergency { background:rgba(255,0,0,0.15); }
-  .cat-ico { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:1.05rem; flex:none; background:#e8f1f8; background:color-mix(in srgb, var(--c, #0056b3) 20%, white); }
-  .cat-name { flex:1; }
-  .folder-btn em { font-style:normal; font-size:1.4rem; line-height:1; opacity:.5; }
-
+    .folder-btn { display:flex; align-items:center; gap:10px; text-align:left; padding:12px 14px; border-width:3px 3px 3px 9px; border-radius:18px; position:relative; overflow:hidden; text-transform:uppercase; letter-spacing:.2px; box-shadow:0 5px 14px rgba(0,0,0,0.12); background-image:linear-gradient(90deg, transparent 35%, color-mix(in srgb, var(--c, #0056b3) 7%, transparent)); }
+  .cat-ico { position:relative; z-index:1; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:1.25rem; flex:none; background:#e8f1f8; background:color-mix(in srgb, var(--c, #0056b3) 20%, white); }
+  .cat-name { position:relative; z-index:1; flex:1; }
+  .folder-btn em { position:relative; z-index:1; font-style:normal; font-size:1.4rem; line-height:1; opacity:.5; }
+  .cat-wave { position:absolute; right:0; bottom:0; height:100%; width:62%; color:var(--c, #0056b3); pointer-events:none; z-index:0; }
   .special-btn { flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; text-align:left; text-transform:none; font-size:.95rem; font-family:inherit; padding:12px; border-radius:20px; position:relative; overflow:hidden; box-shadow:0 6px 14px rgba(0,60,130,.28); }
   .special-btn::before { content:""; position:absolute; right:-16px; top:-16px; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,.15); }
   .special-btn i { width:34px; height:34px; border-radius:12px; background:rgba(255,255,255,.22); display:grid; place-items:center; font-style:normal; font-size:1.1rem; margin-bottom:6px; }
@@ -457,7 +455,8 @@
                     btn.style.borderColor = folder.color;
           btn.style.setProperty('--c', folder.color);
           if (/emerg/i.test(folder.name)) btn.classList.add('is-emergency');
-          btn.innerHTML = '<i class="cat-ico">' + getFolderIcon(folder.name) + '</i><span class="cat-name"></span><em>›</em>';
+          btn.innerHTML = '<i class="cat-ico">' + getFolderIcon(folder.name) + '</i><span class="cat-name"></span><em>›</em>' +
+            '<svg class="cat-wave" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80C48 80 92 62 132 38S182 8 200 4V80Z" fill="currentColor" opacity=".13"/><path d="M60 80C108 78 152 64 200 42V80Z" fill="currentColor" opacity=".2"/></svg>';
           btn.querySelector('.cat-name').textContent = folder.name;
           btn.onclick = function() { openFolder(index); };
           container.appendChild(btn);
