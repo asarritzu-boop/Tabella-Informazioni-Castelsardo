@@ -273,6 +273,11 @@
     50% { transform:translateX(-50%) translateY(8px); opacity:.45; }
   }
   @media (prefers-reduced-motion: reduce) { #scroll-hint.visibile { animation:none; } }
+  /* ===== SEPARATORE HOME ===== */
+  .home-sep { display:flex; align-items:center; gap:10px; margin:6px 0 12px; }
+  .home-sep::before, .home-sep::after { content:""; flex:1; height:2px; border-radius:2px; opacity:.45; background:linear-gradient(to right, transparent, var(--title-color)); }
+  .home-sep::after { background:linear-gradient(to left, transparent, var(--title-color)); }
+  .home-sep span { width:8px; height:8px; border-radius:2px; background:var(--title-color); opacity:.7; transform:rotate(45deg); }
 </style>
 </head>
 <body>
@@ -369,6 +374,7 @@
     </div>
 
     <div class="footer-container" id="footer-actions">
+		      <div class="home-sep"><span></span></div>
 		      <div class="footer-row"><div class="footer-left">
       <div class="next-event" id="next-event">
         <div class="ne-date"><strong id="ne-day">📌</strong><span id="ne-month"></span></div>
