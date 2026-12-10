@@ -271,6 +271,11 @@
     50% { transform:translateX(-50%) translateY(8px); opacity:.45; }
   }
   @media (prefers-reduced-motion: reduce) { #scroll-hint.visibile { animation:none; } }
+	  /* ===== FRECCIA NELLE LISTE ===== */
+  .scroll-wrap { position:relative; width:100%; }
+  .list-hint { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); width:44px; height:44px; border-radius:50%; background:#e8731a; color:#fff; border:3px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; opacity:0; pointer-events:none; transition:opacity .3s ease; }
+  .list-hint.visibile { opacity:1; pointer-events:auto; animation:scroll-hint-bounce 1.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .list-hint.visibile { animation:none; } }
   /* ===== SEPARATORE HOME ===== */
   .home-sep { display:flex; align-items:center; gap:10px; margin:6px 0 12px; }
   .home-sep::before, .home-sep::after { content:""; flex:1; height:2px; border-radius:2px; opacity:.45; background:linear-gradient(to right, transparent, var(--title-color)); }
@@ -318,7 +323,12 @@
     <div id="events-overlay">
         <div id="tutorial-content">
             <h2 style="color: white; margin-bottom: 15px; text-transform: uppercase; font-size: 1.4rem;">Date Importanti</h2>
-            <div id="event-list-container"></div>
+                        <div class="scroll-wrap">
+                <div id="event-list-container"></div>
+                <button type="button" class="list-hint" id="events-hint" aria-label="Scorri verso il basso">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+						</div>
             <button class="close-popup" onclick="closeEvents()">CHIUDI</button>
         </div>
     </div>
@@ -880,6 +890,25 @@
         if (window.ResizeObserver) new ResizeObserver(aggiorna).observe(document.body);
         aggiorna();
       })();
+		      /* ===== FRECCIA NELLE LISTE (popup) ===== */
+      function collegaFreccia(listId, hintId) {
+        var lista = document.getElementById(listId);
+        var freccia = document.getElementById(hintId);
+        function aggiorna() {
+          var manca = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
+          freccia.classList.toggle('visibile', manca > 20);
+        }
+        freccia.addEventListener('click', function() {
+          lista.scrollBy({ top: lista.clientHeight * 0.7, behavior: 'smooth' });
+        });
+        lista.addEventListener('scroll', aggiorna, { passive: true });
+        window.addEventListener('resize', aggiorna);
+        window.addEventListener('orientationchange', function() { setTimeout(aggiorna, 300); });
+        if (window.ResizeObserver) new ResizeObserver(aggiorna).observe(lista);
+        new MutationObserver(aggiorna).observe(lista, { childList: true });
+        aggiorna();
+      }
+      collegaFreccia('event-list-container', 'events-hint');
     </script>
     <script>
   if ('serviceWorker' in navigator) {
